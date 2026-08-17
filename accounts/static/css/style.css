@@ -91,6 +91,12 @@
             transition: 0.3s;
         }
 
+        
+
+        .login-btn-success:hover {
+            color:white
+        }
+
         .login-btn:hover {
             background: #5568d9;
         }
