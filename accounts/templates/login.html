@@ -1,0 +1,43 @@
+{% extends 'base.html' %} {% block content %}
+  <div class="login-container">
+    <h2>Welcome Back</h2>
+    <p>Login to your account</p>
+
+    {% if messages %}
+      {% for message in messages %}
+        <div class="{% if message.tags == 'success' %}
+            success-message
+          {% else %}
+            error-message
+          {% endif %}">{{ message }}</div>
+      {% endfor %}
+    {% endif %} {% if form.errors %}
+      <div class="error-message">Invalid email or password. Please try again.</div>
+    {% endif %}
+
+    <form method="POST">
+      {% csrf_token %}
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email" required />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Enter your password" required />
+      </div>
+
+      <div class="forgot-password">
+        <a href="#">Forgot Password?</a>
+      </div>
+
+      <button type="submit" class="login-btn">Login</button>
+    </form>
+
+    <div class="register-link">
+      Don't have an account?
+      <a href="{% url 'register' %}">Create Account</a>
+    </div>
+  </div>
+{% endblock %}
